@@ -20,6 +20,7 @@
   },
   "scripts": {
       "dev": "cd app/scripts/dashboard && npm run start",
+      "edp": "chmod +x edp && ./edp build --target \"$RUNNER_TEMP/build\" --silent",
       "install": "composer install --ignore-platform-reqs",
       "install-scripts-ci": [
         "cd app/scripts/dashboard && npm ci --no-audit --prefer-offline"
