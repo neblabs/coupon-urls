@@ -34,7 +34,7 @@ License: GPLv2
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 */
 
-require_once 'bootstrap.php';
+require_once plugin_dir_path(__FILE__) . 'bootstrap.php';
 
 (object) $environmentFactory = new EnvironmentFactory;
 (object) $environment = $environmentFactory->create(Env::settings()->environment);

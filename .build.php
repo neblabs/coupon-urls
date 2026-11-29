@@ -148,7 +148,8 @@ return a(
         'original/utilities/text/translation.php',
 
         //'vendor/autoload.php',
-
+        'env.ci.php',
+        'env.local.php', # in case it somehow makes it to the git repo
         '.blog',
         '.todo',
         '.examples',
