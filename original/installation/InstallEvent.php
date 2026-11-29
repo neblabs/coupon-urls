@@ -32,7 +32,7 @@ Class InstallEvent
 
     protected function hasRun() : bool
     {
-        return (integer) get_option(
+        return (int) get_option(
             $name = $this->getHasRunOptionName(), 
             $default = static::HAS_NOT_RUN
         ) === static::HAS_RUN;

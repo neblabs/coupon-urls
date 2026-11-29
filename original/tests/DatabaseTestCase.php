@@ -160,7 +160,7 @@ Abstract Class DatabaseTestCase extends PHPUnit_Extensions_Database_TestCase
 
     protected function getTablesData($expectedTable, $actualTable)
     {
-        (integer) $rowCount = $expectedTable->getRowCount() > $actualTable->getRowCount()? $expectedTable->getRowCount() : $actualTable->getRowCount();
+        (int) $rowCount = $expectedTable->getRowCount() > $actualTable->getRowCount()? $expectedTable->getRowCount() : $actualTable->getRowCount();
         
         foreach (range(1, $rowCount) as $index) {
             $index -= 1;

@@ -632,7 +632,7 @@ Class CollectionTest extends \WP_UnitTestcase
                                       ->addMethods(['__invoke'])
                                       ->getMock();
 
-        (integer) $timesCalled = 0;
+        (int) $timesCalled = 0;
         $callableMock->expects($this->exactly(3))
                      ->method('__invoke');
 

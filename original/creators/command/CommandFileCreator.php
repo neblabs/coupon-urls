@@ -12,7 +12,7 @@ Class CommandFileCreator extends ClassFileCreator
     protected $relativeDirectory;
     protected $templateFile;
 
-    public function __construct(string $commandNameNoSuffix, bool $createInAppDirectory, string $templateFile = null, Collection $dataToPassToTemplate = new Collection([]))
+    public function __construct(string $commandNameNoSuffix, bool $createInAppDirectory, ?string $templateFile = null, Collection $dataToPassToTemplate = new Collection([]))
     {
         $this->commandNameNoSuffix = ucfirst($commandNameNoSuffix);
         $this->createInAppDirectory = $createInAppDirectory;

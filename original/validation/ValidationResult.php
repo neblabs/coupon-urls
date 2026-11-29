@@ -16,7 +16,7 @@ Abstract Class ValidationResult
     abstract public function andWhenBoolean(bool $isValid) : ValidationResult;
     abstract public function andWhenValidator(Validator $validator) : ValidationResult;
 
-    public function __construct(Exception $exception = null)
+    public function __construct(?Exception $exception = null)
     {
         $this->defaultException = new ValidationException('Validation Failed!');
         $this->exception = $exception ?? $this->defaultException;

@@ -78,7 +78,7 @@ Class CompositableTest extends WP_UnitTestCase
     {
         (object) $compositable = new Compositable($this->arrayAccesses);
 
-        (integer) $offset = 7;
+        (int) $offset = 7;
         (string) $value = 'myvalue';
 
         foreach ($this->arrayAccesses as $arrayAccesses) {
@@ -94,7 +94,7 @@ Class CompositableTest extends WP_UnitTestCase
     {
         (object) $compositable = new Compositable($this->arrayAccesses);
 
-        (integer) $offset = 7;
+        (int) $offset = 7;
         (string) $value = 'myvalue';
 
         foreach ($this->arrayAccesses as $arrayAccesses) {

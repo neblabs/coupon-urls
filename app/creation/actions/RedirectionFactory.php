@@ -82,8 +82,8 @@ class RedirectionFactory implements FactoryWithVariableArguments, ActionFromCoup
     protected function createPostTypeRedirectionObjects(MappedObject $options) : Collection
     {
         return _(
-            url: new PostTypeURL((integer) $options->value->get()),
-            redirectionValidator: new PostTypeRedirectionValidator((integer) $options->value->get()),
+            url: new PostTypeURL((int) $options->value->get()),
+            redirectionValidator: new PostTypeRedirectionValidator((int) $options->value->get()),
         );
     }
 

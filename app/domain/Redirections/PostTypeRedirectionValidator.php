@@ -21,7 +21,7 @@ class PostTypeRedirectionValidator extends Validator
     {
         return $this
         //post exists
-        ->passWhen((boolean) $this->_->get_post(post: $this->postTypeId));
+        ->passWhen((bool) $this->_->get_post(post: $this->postTypeId));
         //todo: the url for that post is not the current url
     } 
 

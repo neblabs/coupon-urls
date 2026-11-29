@@ -15,7 +15,7 @@ Class IntegerManager
     public function __construct($numerable)
     {
         $this->numerable = $numerable;
-        $this->number = (integer) $numerable;
+        $this->number = (int) $numerable;
     }
 
     public function twoDigit()

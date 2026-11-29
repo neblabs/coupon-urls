@@ -31,7 +31,7 @@ Class DependencyCreatorCommandCommand extends Command
     {
         (object) $dependencyFileCreator = new DependencyFileCreator(
             $input->getArgument(name: 'DependencyClassNameNoPrefix'),
-            (boolean) $input->getOption(name: 'original')
+            (bool) $input->getOption(name: 'original')
         );
 
         $dependencyFileCreator->registerCompletionTasks([

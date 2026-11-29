@@ -57,7 +57,7 @@ class DependenciesContainer implements ContainableDependencies
         );
     }
 
-    protected function addToStack(string $type, Context $context = null) : void
+    protected function addToStack(string $type, ?Context $context = null) : void
     {
         // this format (type and context is kind of looking like an class/object of itself, just look at the resolve() method above (and inside Dependent), there's a clear pattern)
         $this->currentDependencyStack->push(a(

@@ -28,7 +28,7 @@ Class Autoloader
     public function __construct($fullyQualifiedClassName)
     {
         (array) $namespaces = explode('\\', $fullyQualifiedClassName);
-        (integer) $classNameindex = count($namespaces) - 1;
+        (int) $classNameindex = count($namespaces) - 1;
         (array) $lowerCaseNamespaces = array_map('lcfirst', $namespaces);
         (array) $capitalizedClass = ucfirst(
             $lowerCaseNamespaces[$classNameindex]
@@ -49,7 +49,7 @@ Class Autoloader
 
     protected function isOurClass()
     {
-        (boolean) $firstNamespace = 0;
+        (bool) $firstNamespace = 0;
 
         return strpos(
                    strtolower($this->fullyQualifiedClassName), 

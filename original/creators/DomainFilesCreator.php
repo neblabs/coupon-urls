@@ -17,7 +17,7 @@ Class DomainFilesCreator extends Creators
     protected $modelMeta;    
     protected $properties;
     protected bool $createEntityTemplateFiles;
-    public function __construct(string $singularName, string $pluralName, Properties $properties, bool $createEntityTemplateFiles, string $directoryRelativeToDomain = null)
+    public function __construct(string $singularName, string $pluralName, Properties $properties, bool $createEntityTemplateFiles, ?string $directoryRelativeToDomain = null)
     {
         $this->modelMeta = new ModelMeta($singularName, $pluralName, $directoryRelativeToDomain);
         $this->createEntityTemplateFiles = $createEntityTemplateFiles;

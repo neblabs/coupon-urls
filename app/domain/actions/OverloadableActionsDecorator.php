@@ -17,7 +17,7 @@ class OverloadableActionsDecorator implements Actionable, RestrictableAction
     public function canPerform(): Validator
     {
         return new ValidWhen(
-            (boolean) $this->pickTheValidAction()
+            (bool) $this->pickTheValidAction()
         );
     } 
 

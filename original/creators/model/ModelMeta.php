@@ -19,7 +19,7 @@ Class ModelMeta
     protected $pluralName;
     protected $modelComponentMetas;
 
-    public function __construct(string $singularName, string $pluralName, string $directoryRelativeToDomain = null)
+    public function __construct(string $singularName, string $pluralName, ?string $directoryRelativeToDomain = null)
     {
         $this->singularName =  StringManager::create($singularName)->upperCaseFirst();
         $this->pluralName = StringManager::create($pluralName)->upperCaseFirst();

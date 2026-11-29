@@ -262,7 +262,7 @@ Class Collection implements IteratorAggregate, ArrayRepresentation, JsonSerializ
             return new Collection(array_slice($elements, 0, $numberOfItems));
         }
 
-        (boolean) $isFirstIteration = true;
+        (bool) $isFirstIteration = true;
 
         foreach ($this->asArray() as $key => $value) {
             if ($isFirstIteration) {
@@ -279,7 +279,7 @@ Class Collection implements IteratorAggregate, ArrayRepresentation, JsonSerializ
 
     public function last()
     {
-        return $this->lastKey()? (isset($this->asArray()[$this->lastKey()])? $this->elements[$this->lastKey()] : null) : null;
+        return isset($this->elements[(string) $this->lastKey()])? $this->elements[(string) $this->lastKey()] : null;
     }
 
     public function haveMoreThan($number) : bool
@@ -352,7 +352,7 @@ Class Collection implements IteratorAggregate, ArrayRepresentation, JsonSerializ
 
     public function atPosition($oneStartIndex)
     {
-        (integer) $currentindex = 1;
+        (int) $currentindex = 1;
 
         foreach ($this->asArray() as $element) {
             if ($currentindex === $oneStartIndex) {
@@ -525,7 +525,7 @@ Class Collection implements IteratorAggregate, ArrayRepresentation, JsonSerializ
         return new StringManager(implode($separator, $this->asArray()));   
     }
 
-    public function filter(Callable $callable = null) : self
+    public function filter(?Callable $callable = null) : self
     {
         if (!is_callable($callable)) {
             return new static(array_filter($this->asArray()));
@@ -562,14 +562,14 @@ Class Collection implements IteratorAggregate, ArrayRepresentation, JsonSerializ
      * @return Collection  A new Collection with the filtered items. The original collection gets the filtered elements     
      *                     permanently removed.
      */
-    public function filterAndRemove(Callable $callable = null) : self
+    public function filterAndRemove(?Callable $callable = null) : self
     {
         if (!is_callable($callable)) {
             $callable = array_filter(...);
         }
 
         return $this->getFilteredElements(function($element, $key) use ($callable) {
-            (boolean) $shouldBeFiltered = $callable instanceof Closure || $callable instanceof Invokable? $callable($element, $key) : $callable($element);
+            (bool) $shouldBeFiltered = $callable instanceof Closure || $callable instanceof Invokable? $callable($element, $key) : $callable($element);
 
             if ($shouldBeFiltered) {
                 $this->remove($key);
@@ -694,13 +694,13 @@ Class Collection implements IteratorAggregate, ArrayRepresentation, JsonSerializ
     protected function getFilteredElements(Callable $callable, $limit = 0) : self
     {
         (object) $filteredElements = new static([]);
-        (integer) $numberOfFilteredElements = 0;
+        (int) $numberOfFilteredElements = 0;
 
         foreach ($this->asArray() as $key => $value) {
             if ($callable instanceof Closure || $callable instanceof Invokable) {
-                (boolean) $canBeIncluded = $callable($value, $key);
+                (bool) $canBeIncluded = $callable($value, $key);
             } else {
-                (boolean) $canBeIncluded = $callable($value);
+                (bool) $canBeIncluded = $callable($value);
             }
 
             if ($canBeIncluded) {
@@ -767,7 +767,7 @@ Class Collection implements IteratorAggregate, ArrayRepresentation, JsonSerializ
         }, $initial = $this->haveNone()? $elementsToCheck->haveNone() : true);
     }
 
-    public function sort(Callable $callable = null) : self
+    public function sort(?Callable $callable = null) : self
     {
         (array) $elementsToSort = $this->asArray();
 
@@ -957,7 +957,7 @@ Class Collection implements IteratorAggregate, ArrayRepresentation, JsonSerializ
     public function test(Callable $callable) : bool
     {
         foreach ($this->asArray() as $element) {
-            (boolean) $hasItpassed = ($callable($element) === true);
+            (bool) $hasItpassed = ($callable($element) === true);
 
             if ($hasItpassed) {
                 return true;
@@ -1126,7 +1126,7 @@ Class Collection implements IteratorAggregate, ArrayRepresentation, JsonSerializ
 
     protected function getMethodNameAndValueFromVariableParameters(...$methodAsKeyAndValueAsTheMethodsValue) : array
     {
-        (boolean) $passedANamedParameter = is_string(
+        (bool) $passedANamedParameter = is_string(
             array_key_first($methodAsKeyAndValueAsTheMethodsValue)
         );
 

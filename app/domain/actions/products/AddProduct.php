@@ -31,7 +31,7 @@ class AddProduct implements Actionable, RestrictableAction
 
     public function perform(): void
     {
-        (integer) $neededQuantityToMeetMinimumRequired = $this->item->quantity() - $this->cart->quanititiesOf($this->item->product);
+        (int) $neededQuantityToMeetMinimumRequired = $this->item->quantity() - $this->cart->quanititiesOf($this->item->product);
         /**
          * Lets create a new instance because if we modify the quantity of the current
          * CartItem instance and for some reason the cart state changes later, 

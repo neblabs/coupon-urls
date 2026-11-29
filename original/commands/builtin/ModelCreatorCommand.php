@@ -58,7 +58,7 @@ return 0;
 
     protected function askExportable() : bool
     {
-        return (boolean) $this->askQuestionUsingMenu([
+        return (bool) $this->askQuestionUsingMenu([
             1 => 'yes',
             0 => 'no'
         ], "Is it exportable? (creates EntityTemplate* classes and tests)");
@@ -69,7 +69,7 @@ return 0;
         (object) $properties = [];
 
         while ($propertyName = $this->askForPropertyName()) {
-            (integer) $propertyVisibilityOption = $this->askForPropertyVisibility($propertyName);
+            (int) $propertyVisibilityOption = $this->askForPropertyVisibility($propertyName);
             (string) $propertyTypeOption = $this->askForPropertyType($propertyName);
 
             $properties[] = new Property($propertyName, $propertyTypeOption, $propertyVisibilityOption);
@@ -91,7 +91,7 @@ return 0;
             Visibilities::PRIVATE_ID => 'Private (no getter nor setter)'
         ];
 
-        (integer) $visibilityId = $this->askQuestionUsingMenu($options, $this->formatQuestion($propertyName, "Visibility"));
+        (int) $visibilityId = $this->askQuestionUsingMenu($options, $this->formatQuestion($propertyName, "Visibility"));
 
         return (new Visibilities)->getNameFromId($visibilityId);
     }
@@ -108,7 +108,7 @@ return 0;
             ($none = 0) => 'None (:P)',
         ];
 
-        (integer) $result = $this->askQuestionUsingMenu($options, $this->formatQuestion($propertyName, "Property type"));
+        (int) $result = $this->askQuestionUsingMenu($options, $this->formatQuestion($propertyName, "Property type"));
 
         if ($result === Types::CLASS_ID) {
             return $this->weather->input("Enter fully qualified class or interface: \n")->prompt();

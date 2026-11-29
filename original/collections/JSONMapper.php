@@ -26,7 +26,7 @@ Class JSONMapper
         return json_decode($json, $asArray = true);
     }
 
-    public static function sanitizeValue(/*any*/$value, callable $customSanitizationCallable = null) 
+    public static function sanitizeValue(/*any*/ $value, ?callable $customSanitizationCallable = null)
     {
         switch (gettype($value)) {
             case 'string':
@@ -106,15 +106,15 @@ Class JSONMapper
                 );
             } elseif ($this->valueIs($value, Types::INTEGER) || $this->valueIs($value, Types::FLOAT) || ((is_integer($value) || is_float($value)) && $value !== Types::BOOLEAN)) {
                 if ($this->valueIs($value, Types::INTEGER)) {
-                    $earlyValue = (is_integer($parameterValue) || is_numeric($parameterValue))? (integer) $parameterValue : 0;
+                    $earlyValue = (is_integer($parameterValue) || is_numeric($parameterValue))? (int) $parameterValue : 0;
                 } elseif ($this->valueIs($value, Types::FLOAT)) {
                     $earlyValue = (is_float($parameterValue) || is_numeric($parameterValue))? (float) $parameterValue : 0.0;
                 }
 
 
                 if (($value instanceof Types) && $value->hasMinimum()) {
-                    (integer) $minimumValue = $value->getOrDefaultToMinimum($earlyValue);
-                    $parameters->{$key} = ($earlyValue >= $value->getMinimum())? $minimumValue : max($minimumValue, (integer) $value->getDefaultValue());
+                    (int) $minimumValue = $value->getOrDefaultToMinimum($earlyValue);
+                    $parameters->{$key} = ($earlyValue >= $value->getMinimum())? $minimumValue : max($minimumValue, (int) $value->getDefaultValue());
                 } else {
                     $parameters->{$key} = static::sanitizeValue($earlyValue);
                 } 

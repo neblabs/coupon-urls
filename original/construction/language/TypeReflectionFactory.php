@@ -8,7 +8,7 @@ class TypeReflectionFactory
 {
     public function create(string $type) : ReflectionClass
     {
-        (boolean) $checkForExistenceWhileAutoloadingIt = class_exists($type);
+        (bool) $checkForExistenceWhileAutoloadingIt = class_exists($type);
         
         if ($checkForExistenceWhileAutoloadingIt) {
             return new ReflectionClass($type);
