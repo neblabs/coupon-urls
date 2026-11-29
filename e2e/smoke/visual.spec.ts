@@ -5,7 +5,7 @@ test('Test some small visual elements are rendered correctly.', async ({wpAdmin,
     await wpAdmin.loginAndGoToNewCoupon()
     
     // open the urls ui
-    await page.getByRole('button', { name: 'Configure URL' }).click()
+    await page.getByRole('button', { name: /^url$/i }).click()
 
     await expect(await page.getByRole('button', { name: 'Enable' })).toHaveScreenshot({
         maxDiffPixelRatio: 0.10,
