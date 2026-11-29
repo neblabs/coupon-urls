@@ -26,12 +26,15 @@ class Multiple extends Component
         });
         const placeholder = this.props?.placeholder || __('Type to search...')
         return (
-            <div className={`flex flex-col space-y-1 ${widthClasses || ''}`}>
+            <div className={`relative z-10 flex flex-col space-y-1 ${widthClasses || ''}`}>
                 <SelectComponent 
                     {...this.props}
                     value={this.props.getValue().label? this.props.getValue() : null}
                     filterOption={null}
                     className={widthClasses}
+                    menuPlacement="top"
+                    menuPosition="fixed"
+                    menuShouldScrollIntoView={false}
                     classNamePrefix="cp-select"
                     placeholder={placeholder}
                     noOptionsMessage={({inputValue}) => !inputValue ? __('Type to search...') : __('Nothing found')}
