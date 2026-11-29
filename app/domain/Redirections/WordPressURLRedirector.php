@@ -24,7 +24,8 @@ class WordPressURLRedirector implements Redirectable
 
     public function redirect(): void
     {
-        $this->_->wp_redirect(location: esc_url($this->url->get())) && 
+        $this->_->wp_redirect(location: esc_url_raw($this->url->get())) &&
+
         $this->exiter->exit();
     } 
 }
