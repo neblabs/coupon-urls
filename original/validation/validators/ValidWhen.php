@@ -16,7 +16,7 @@ Class ValidWhen extends Validator
     
     public function execute() : ValidationResult
     {
-        (boolean) $value = is_callable($this->value)? (($this->value)()) : $this->value;
+        (bool) $value = is_callable($this->value)? (($this->value)()) : $this->value;
 
         return $this->passWhen($value === true);
     }

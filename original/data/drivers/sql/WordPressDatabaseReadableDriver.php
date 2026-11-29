@@ -51,7 +51,7 @@ class WordPressDatabaseReadableDriver implements SQLReadableDriver
     // we'll optimize this in the future, for now it should work just fine...
     public function has(Parameters $parameters): bool
     {
-        return (boolean) $this->findOne($parameters);
+        return (bool) $this->findOne($parameters);
     } 
 
     // we'll optimize this in the future, for now it should work just fine...

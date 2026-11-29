@@ -262,7 +262,7 @@ Class Collection implements IteratorAggregate, ArrayRepresentation, JsonSerializ
             return new Collection(array_slice($elements, 0, $numberOfItems));
         }
 
-        (boolean) $isFirstIteration = true;
+        (bool) $isFirstIteration = true;
 
         foreach ($this->asArray() as $key => $value) {
             if ($isFirstIteration) {
@@ -352,7 +352,7 @@ Class Collection implements IteratorAggregate, ArrayRepresentation, JsonSerializ
 
     public function atPosition($oneStartIndex)
     {
-        (integer) $currentindex = 1;
+        (int) $currentindex = 1;
 
         foreach ($this->asArray() as $element) {
             if ($currentindex === $oneStartIndex) {
@@ -569,7 +569,7 @@ Class Collection implements IteratorAggregate, ArrayRepresentation, JsonSerializ
         }
 
         return $this->getFilteredElements(function($element, $key) use ($callable) {
-            (boolean) $shouldBeFiltered = $callable instanceof Closure || $callable instanceof Invokable? $callable($element, $key) : $callable($element);
+            (bool) $shouldBeFiltered = $callable instanceof Closure || $callable instanceof Invokable? $callable($element, $key) : $callable($element);
 
             if ($shouldBeFiltered) {
                 $this->remove($key);
@@ -694,13 +694,13 @@ Class Collection implements IteratorAggregate, ArrayRepresentation, JsonSerializ
     protected function getFilteredElements(Callable $callable, $limit = 0) : self
     {
         (object) $filteredElements = new static([]);
-        (integer) $numberOfFilteredElements = 0;
+        (int) $numberOfFilteredElements = 0;
 
         foreach ($this->asArray() as $key => $value) {
             if ($callable instanceof Closure || $callable instanceof Invokable) {
-                (boolean) $canBeIncluded = $callable($value, $key);
+                (bool) $canBeIncluded = $callable($value, $key);
             } else {
-                (boolean) $canBeIncluded = $callable($value);
+                (bool) $canBeIncluded = $callable($value);
             }
 
             if ($canBeIncluded) {
@@ -957,7 +957,7 @@ Class Collection implements IteratorAggregate, ArrayRepresentation, JsonSerializ
     public function test(Callable $callable) : bool
     {
         foreach ($this->asArray() as $element) {
-            (boolean) $hasItpassed = ($callable($element) === true);
+            (bool) $hasItpassed = ($callable($element) === true);
 
             if ($hasItpassed) {
                 return true;
@@ -1126,7 +1126,7 @@ Class Collection implements IteratorAggregate, ArrayRepresentation, JsonSerializ
 
     protected function getMethodNameAndValueFromVariableParameters(...$methodAsKeyAndValueAsTheMethodsValue) : array
     {
-        (boolean) $passedANamedParameter = is_string(
+        (bool) $passedANamedParameter = is_string(
             array_key_first($methodAsKeyAndValueAsTheMethodsValue)
         );
 

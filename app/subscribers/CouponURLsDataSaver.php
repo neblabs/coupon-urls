@@ -41,7 +41,7 @@ Class CouponURLsDataSaver implements Subscriber
     {
         return new Validators([
             new ValidWhen($post->post_type === 'shop_coupon'),
-            new ValidWhen(fn() => ((boolean) wp_verify_nonce(
+            new ValidWhen(fn() => ((bool) wp_verify_nonce(
                 sanitize_text_field(wp_unslash($requestData->get(Env::getWithPrefix('dashboard_nonce')))), 
                 Env::getWithPrefix('dashboard_nonce')
             )))

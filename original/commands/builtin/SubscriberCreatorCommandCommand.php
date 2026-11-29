@@ -48,7 +48,7 @@ Class SubscriberCreatorCommandCommand extends Command
     {
         (object) $subscriberFileCreator = new SubscriberFileCreator(
             subscriberName: $input->getArgument('subscriberNameNoPrefixWillBeAdded'),
-            createInOriginal: (boolean) $input->getOption('original')           
+            createInOriginal: (bool) $input->getOption('original')
         );
 
         $subscriberFileCreator->registerCompletionTasks(_(

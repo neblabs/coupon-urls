@@ -71,7 +71,7 @@ it('test_gets_the_requested_arguments_based_on_the_event_arguments_set', functio
     (object) $eventHandler = new EventHandler($subscriber, exceptionHandlerFactory: $exceptionHandlerFactory);
 
     (object) $post = new WP_Post((object) []);
-    (integer) $postId = 87;
+    (int) $postId = 87;
     (string) $postTitle = 'Hello world!';
     (array) $authors = [98, 786, 97];
 
@@ -106,7 +106,7 @@ it('test_throws_exception_when_reuqesting_a_parementr_that_s_not_in_the_execute_
     (object) $eventHandler = new EventHandler($subscriber, exceptionHandlerFactory: $exceptionHandlerFactory);
 
     (object) $post = new WP_Post((object) []);
-    (integer) $postId = 87;
+    (int) $postId = 87;
     (string) $postTitle = 'Hello world!';
     (array) $authors = [98, 786, 97];
 
@@ -137,7 +137,7 @@ it('test_execute_method_dont_get_called_when_validator_fails', function()
     );
 
     (object) $post = new WP_Post((object) []);
-    (integer) $postId = 87;
+    (int) $postId = 87;
     (string) $postTitle = 'Hello world!';
     (array) $authors = [98, 786, 97];
 
@@ -198,7 +198,7 @@ it('will silently catch the exception generated inside one of the 3 methods of t
     (object) $exceptionHandlerFactory = Mockery::mock(ExceptionHandlerFactory::class);
     /** @var \Mockery\MockInterface&SilentExceptionHandler */
     (object) $silentExceptionHandler = Mockery::mock(SilentExceptionHandler::class);
-    (integer) $firstArgument = 10;
+    (int) $firstArgument = 10;
     (object) $secondArgument = o(name: 'Rafael');
 
     (object) $eventHandler = new EventHandler(
@@ -280,7 +280,7 @@ it('will catch and dispatch the exception generated inside the subscriber to the
     (object) $exceptionHandlerFactory = Mockery::mock(ExceptionHandlerFactory::class);
     /** @var \Mockery\MockInterface&SilentExceptionHandler */
     (object) $manualExceptionHandler = Mockery::mock(SilentExceptionHandler::class);
-    (integer) $firstArgument = 10;
+    (int) $firstArgument = 10;
     (object) $secondArgument = o(name: 'Rafael');
 
     (object) $eventHandler = new EventHandler(
@@ -307,7 +307,7 @@ it('will catch and dispatch the exception generated inside the subscriber to the
     (object) $exceptionHandlerFactory = Mockery::mock(ExceptionHandlerFactory::class);
     /** @var \Mockery\MockInterface&SilentExceptionHandler */
     (object) $manualExceptionHandler = Mockery::mock(SilentExceptionHandler::class);
-    (integer) $firstArgument = 10;
+    (int) $firstArgument = 10;
     (object) $secondArgument = o(name: 'Rafael');
 
     (object) $eventHandler = new EventHandler(

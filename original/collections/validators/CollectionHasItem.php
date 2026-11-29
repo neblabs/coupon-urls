@@ -18,7 +18,7 @@ Class CollectionHasItem extends Validator
     
     public function execute() : ValidationResult
     {
-        (boolean) $hasItem = $this->items->have(fn(mixed $item) => $item === $this->item);
+        (bool) $hasItem = $this->items->have(fn(mixed $item) => $item === $this->item);
 
         return $this->passWhen(
             $this->shouldHaveIt? $hasItem : !$hasItem

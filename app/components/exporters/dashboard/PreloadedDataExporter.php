@@ -49,7 +49,7 @@ class PreloadedDataExporter implements DashboardExportableForPost
             if ($options?->type === 'postType') {
                 $redriectionLabel = a(
                     value: $options->value,
-                    label: get_post((integer) $options->value)?->post_title
+                    label: get_post((int) $options->value)?->post_title
                 );
             }
         }

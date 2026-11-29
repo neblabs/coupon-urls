@@ -21,7 +21,7 @@ class DependencyInspector
 
     public function hasDependencies() : bool
     {
-        (boolean) $itsNotAClass = !class_exists($this->dependency);
+        (bool) $itsNotAClass = !class_exists($this->dependency);
 
         if ($itsNotAClass) {
             return false;
@@ -29,13 +29,13 @@ class DependencyInspector
         
         (object) $reflector = new ReflectionClass($this->dependency);
         (object) $constructor = $reflector->getConstructor();
-        (boolean) $hasNoConstructor = !$constructor;
+        (bool) $hasNoConstructor = !$constructor;
 
         if ($hasNoConstructor) {
             return false;
         }
 
-        return (boolean) $constructor->getParameters();
+        return (bool) $constructor->getParameters();
     }
 
     public function isDependent() : bool

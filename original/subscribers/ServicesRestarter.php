@@ -24,7 +24,7 @@ Class ServicesRestarter implements Subscriber
     
     public function validator() : Validator
     {
-        (boolean) $itsTheSecondTimeInitHasBeenCalled = did_action('init') > 1;
+        (bool) $itsTheSecondTimeInitHasBeenCalled = did_action('init') > 1;
 
         return new ValidWhen($itsTheSecondTimeInitHasBeenCalled);
     }

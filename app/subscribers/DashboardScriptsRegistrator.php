@@ -53,7 +53,7 @@ Class DashboardScriptsRegistrator implements Subscriber
             $version = Env::settings()->environment === 'development'? time() : '1.1.2'
         );
 
-        (boolean) $loadProduction = Env::settings()->environment === 'production';
+        (bool) $loadProduction = Env::settings()->environment === 'production';
 
         (string) $dashboardID = Env::getwithPrefix('dashboard');
 

@@ -38,7 +38,7 @@ Class Property
 
     public function isTyped() : bool
     {
-        return (boolean) $this->type;   
+        return (bool) $this->type;
     }
 
     public function getName() : string

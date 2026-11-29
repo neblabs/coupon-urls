@@ -21,7 +21,7 @@ Class ItemsAreOnlyInstancesOf extends Validator
     public function execute() : ValidationResult
     {
         return $this->failWhen(
-            (boolean) $this->invalidType = $this->items->find(
+            (bool) $this->invalidType = $this->items->find(
                 fn(mixed $item) => !$this->allowedTypes->have(
                     fn(string $fullyQualifiedTypeName) => $item instanceof $fullyQualifiedTypeName
                 )

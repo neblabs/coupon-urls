@@ -9,7 +9,7 @@ it('dispatches to the ManuallyHandleException and return its value if any', func
     (object) $manuallyHandleException = Mockery::mock(ManuallyHandleExceptions::class);
     (object) $manualExceptionHandler = new ManualExceptionHandler($manuallyHandleException);
 
-    (boolean) $programContinuedExecuting = false;
+    (bool) $programContinuedExecuting = false;
     (object) $exception = new ExceptionFake('should be handled manually');
 
     $manuallyHandleException->shouldReceive('onException')->once()->with($exception)->andReturn('I managed to recover (kind of!)');

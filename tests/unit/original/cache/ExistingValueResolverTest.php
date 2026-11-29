@@ -59,7 +59,7 @@ Class ExistingValueResolverTest extends \WP_UnitTestcase
             'name' => 'Rafael'
         ]);
         
-        (integer) $count = 0;
+        (int) $count = 0;
 
         (object) $closure = function() use ($count) {
             $count++;

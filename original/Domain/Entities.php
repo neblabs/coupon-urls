@@ -29,7 +29,7 @@ Abstract Class Entities
 
     protected function throwExceptionIfItDoesNotContainDomainType(Collection $items)
     {
-        (boolean) $hasItemsThatAreNotOfTheType = $items->have(function($item) : bool {
+        (bool) $hasItemsThatAreNotOfTheType = $items->have(function($item) : bool {
             (string) $domainClass = $this->getDomainClass();
             return !($item instanceof $domainClass);
         });

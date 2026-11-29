@@ -80,7 +80,7 @@ register_shutdown_function(function() {
         return;
     }
 
-    (boolean) $isnotAFatalError = in_array($error['type'], [E_NOTICE, E_WARNING, E_CORE_WARNING, E_COMPILE_WARNING, E_USER_WARNING, E_USER_NOTICE, E_DEPRECATED, E_USER_DEPRECATED]);
+    (bool) $isnotAFatalError = in_array($error['type'], [E_NOTICE, E_WARNING, E_CORE_WARNING, E_COMPILE_WARNING, E_USER_WARNING, E_USER_NOTICE, E_DEPRECATED, E_USER_DEPRECATED]);
     
     if ($isnotAFatalError) {
         return;
