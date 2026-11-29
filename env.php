@@ -34,4 +34,8 @@ return [
         'playwright' => true,
         'php'    => false, // disable phpunit for now
     ],
+    'deploy' => [
+        'github-releases' => true,
+        'wordpress-repo' => true,
+    ]
 ];
