@@ -29,7 +29,7 @@ Class IntegrationDatabaseTestCase extends DatabaseTestCase
         parent::setUp();
     }
 
-    protected function tryRequest($path, $userAgent, $responseCode, $redirectionUrl, $assertHasHeader, Array $headers = [], $responseShouldHaveTheseHeaders = [], Callable $debug = null)
+    protected function tryRequest($path, $userAgent, $responseCode, $redirectionUrl, $assertHasHeader, Array $headers = [], $responseShouldHaveTheseHeaders = [], ?Callable $debug = null)
     {
         (object) $response = $this->getResponse($path, $userAgent, $headers);
 

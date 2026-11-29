@@ -21,7 +21,7 @@ Abstract Class DatabaseDriver
         return date('Y-m-d H:i:s');   
     }
 
-    public function __construct(DatabaseCredentials $credentials = null)
+    public function __construct(?DatabaseCredentials $credentials = null)
     {
         $this->credentials = $credentials;
         $this->setConnection();

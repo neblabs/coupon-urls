@@ -18,7 +18,7 @@ use function CouponURLs\Original\Utilities\Text\i;
 
 Class TestFileCreator extends ClassFileCreator
 {
-    public function __construct(string $absoluteFilePath, string $testGroup = null, Collection $taskData, string $customTemplatePathAbsolute = '', string $baseTargetDirectory = '')
+    public function __construct(string $absoluteFilePath, ?string $testGroup = null, Collection $taskData, string $customTemplatePathAbsolute = '', string $baseTargetDirectory = '')
     {
         $this->absoluteFilePath = $absoluteFilePath;
         $this->testGroup = $testGroup;

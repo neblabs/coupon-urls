@@ -525,7 +525,7 @@ Class Collection implements IteratorAggregate, ArrayRepresentation, JsonSerializ
         return new StringManager(implode($separator, $this->asArray()));   
     }
 
-    public function filter(Callable $callable = null) : self
+    public function filter(?Callable $callable = null) : self
     {
         if (!is_callable($callable)) {
             return new static(array_filter($this->asArray()));
@@ -562,7 +562,7 @@ Class Collection implements IteratorAggregate, ArrayRepresentation, JsonSerializ
      * @return Collection  A new Collection with the filtered items. The original collection gets the filtered elements     
      *                     permanently removed.
      */
-    public function filterAndRemove(Callable $callable = null) : self
+    public function filterAndRemove(?Callable $callable = null) : self
     {
         if (!is_callable($callable)) {
             $callable = array_filter(...);
@@ -767,7 +767,7 @@ Class Collection implements IteratorAggregate, ArrayRepresentation, JsonSerializ
         }, $initial = $this->haveNone()? $elementsToCheck->haveNone() : true);
     }
 
-    public function sort(Callable $callable = null) : self
+    public function sort(?Callable $callable = null) : self
     {
         (array) $elementsToSort = $this->asArray();
 

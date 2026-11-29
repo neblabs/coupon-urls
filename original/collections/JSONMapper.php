@@ -26,7 +26,7 @@ Class JSONMapper
         return json_decode($json, $asArray = true);
     }
 
-    public static function sanitizeValue(/*any*/$value, callable $customSanitizationCallable = null) 
+    public static function sanitizeValue(/*any*/ $value, ?callable $customSanitizationCallable = null)
     {
         switch (gettype($value)) {
             case 'string':
