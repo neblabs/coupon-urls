@@ -279,7 +279,7 @@ Class Collection implements IteratorAggregate, ArrayRepresentation, JsonSerializ
 
     public function last()
     {
-        return $this->lastKey()? (isset($this->asArray()[$this->lastKey()])? $this->elements[$this->lastKey()] : null) : null;
+        return isset($this->elements[(string) $this->lastKey()])? $this->elements[(string) $this->lastKey()] : null;
     }
 
     public function haveMoreThan($number) : bool
