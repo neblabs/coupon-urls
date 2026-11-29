@@ -38,7 +38,7 @@ test('A simple url from the default template', async ({ product, baseURL, page, 
     // click on the urls button
     const state = true
     // click enable
-    await page.getByRole('button', { name: 'Configure URL' }).click();
+    await page.getByRole('button', { name: /^configure url$/i }).click();
     await expect(page.getByRole('heading', { name: 'URL disabled for this coupon' })).toBeVisible();
     await page.getByRole('button', { name: 'Enable' }).click();
 
@@ -58,7 +58,7 @@ test('A simple url from the default template', async ({ product, baseURL, page, 
     await wpAdmin.assertIsClassicView('saved')
     
     // then open the urls screen again
-    await page.getByRole('button', { name: 'Configure URL' }).click();
+    await page.getByRole('button', { name: /^configure url$/i }).click();
     // make sure out path and actions were saved
     await assertUIState()
 
