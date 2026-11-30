@@ -10,11 +10,3 @@ msgstr ""
 #: src/DashboardManager.js:421
 msgid "You need to add one or more actions - Coupon URLs"
 msgstr ""
-
-#: src/Multiple.js:40
-msgid "Type to search..."
-msgstr ""
-
-#: src/Multiple.js:40
-msgid "Nothing found"
-msgstr ""
