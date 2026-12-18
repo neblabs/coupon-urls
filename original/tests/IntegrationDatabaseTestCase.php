@@ -75,7 +75,7 @@ Class IntegrationDatabaseTestCase extends DatabaseTestCase
         ]);
     }
 
-    protected function tryResponseContent(string $path, string $userAgent, array $headers = [], int $expectedResponseCode = 200, array $expectedPartialContent, array $contentNotExpected = ['Fatal error', 'warning', 'notice'], bool $hasLocationHeader = false)
+    protected function tryResponseContent(string $path, string $userAgent, array $headers, int $expectedResponseCode, array $expectedPartialContent, array $contentNotExpected = ['Fatal error', 'warning', 'notice'], bool $hasLocationHeader = false)
     {
         (object) $response = $this->getResponse($path, $userAgent, $headers);
 

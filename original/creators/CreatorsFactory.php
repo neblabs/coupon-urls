@@ -17,7 +17,7 @@ Class CreatorsFactory implements Creator
     const BASE = 'base';
     const TEMPLATE = 'template';
 
-    public function __construct(string $pathAndCreatorNameFormat, string $creatorLevel = 'base', bool $createInAppDirectory)
+    public function __construct(string $pathAndCreatorNameFormat, string $creatorLevel, bool $createInAppDirectory)
     {
         $this->pathAndCreatorNameFormat = $pathAndCreatorNameFormat;
         $this->creatorLevel = $creatorLevel;
