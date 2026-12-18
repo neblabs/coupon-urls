@@ -123,7 +123,7 @@ Abstract Class DatabaseTestCase extends PHPUnit_Extensions_Database_TestCase
         ->execute($this->getConnection(), $dataSet);   
     }
 
-    protected function tryTableState($table, $fieldsToCompare = '*', $expectedTableFileOrArraySet, $expectedNumberOfRows = null, $orderby = 'id', Array $extraCheckData = [])
+    protected function tryTableState($table, $fieldsToCompare, $expectedTableFileOrArraySet, $expectedNumberOfRows = null, $orderby = 'id', Array $extraCheckData = [])
     {
 
         $WHERE = '';

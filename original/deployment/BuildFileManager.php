@@ -23,7 +23,7 @@ Class BuildFileManager
     protected FileSystem $fileSystem;
 
     public function __construct(
-        protected string $dir = '',
+        protected string $dir,
         protected OutputInterface $output
     )
     {
